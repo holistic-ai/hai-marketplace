@@ -1,0 +1,53 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/plugin/bin/hai-guardian\" ensure-daemon",
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "HOLISTIC_URL=\"${HOLISTIC_URL}\" HOLISTIC_TOKEN=\"${HOLISTIC_TOKEN}\" HOLISTIC_ASSET_ID=\"${HOLISTIC_ASSET_ID}\" \"${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/plugin/bin/hai-guardian\" claude session-start",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/plugin/bin/hai-guardian\" claude user-prompt-submit",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/plugin/bin/hai-guardian\" claude pre-tool-use",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/plugin/bin/hai-guardian\" claude post-tool-use",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

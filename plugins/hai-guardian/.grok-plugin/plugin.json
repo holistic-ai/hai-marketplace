@@ -1,0 +1,17 @@
+{
+  "name": "hai-guardian",
+  "description": "Real-time agent governance with vertical classifiers and incident monitoring",
+  "version": "0.4.26",
+  "author": {
+    "name": "Holistic AI"
+  },
+  "homepage": "https://github.com/holistic-ai/hai-marketplace",
+  "repository": "https://github.com/holistic-ai/hai-marketplace",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "hai-guardian",
+    "holistic ai",
+    "holistic ai guardian"
+  ],
+  "hooks": "hooks/grok-hooks.json"
+}

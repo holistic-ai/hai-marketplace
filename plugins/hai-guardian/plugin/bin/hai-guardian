@@ -1,0 +1,71 @@
+#!/bin/sh
+# Platform dispatch shim — Claude Code hooks invoke this script.
+# Forwards to the platform-specific Rust binary alongside it.
+#
+# POSIX sh (not bash): /bin/sh is mandated by POSIX, so it is present on every
+# macOS/Linux host — bash and node are not guaranteed (minimal containers,
+# distroless). The native binaries are shipped inside the plugin, so the only
+# runtime dependency is this guaranteed shell. (Windows-native has no POSIX sh;
+# it is a known-limitation surface — see docs/multi-host-plugin.md.)
+
+set -e
+DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# Leading NAME=VALUE arguments are applied to the environment, the way `env`
+# would. This exists so that `env` NEVER has to be the hook program.
+#
+# hooks.json used `{"command": "env", "args": [..., "<binary>", "session-start"]}`.
+# A host that ignores the args array then runs a bare `env`, which prints the
+# WHOLE environment to stdout and exits 0. Codex does exactly that, and it
+# renders hook stdout into the agent session: a real session dumped 92 variables
+# including a live GitHub PAT to the model provider, silently, while guardian
+# enforced nothing. Failing closed here instead is the whole point.
+while [ $# -gt 0 ]; do
+  case "$1" in
+    # An unexpanded ${user_config.*} is not a value, and exporting it CLOBBERS a
+    # real one. Hosts that do not substitute (measured: Codex and Antigravity
+    # carry no `${user_config.` at all) are configured through the environment
+    # or the credential file, so overwriting the environment here is the
+    # difference between "configured" and "platform not configured".
+    *='${'*) shift ;;
+    *=*) export "$1"; shift ;;
+      *) break ;;
+  esac
+done
+
+# No subcommand left is exactly what a host that drops `args` produces (Codex has
+# no args field at all). This used to exit 1 here, which was right when the engine
+# had no way to know the event and the alternative fall-through printed the
+# environment. Both premises are gone: the engine dispatches on the event name in
+# stdin, never prints the environment, and allows quietly when stdin carries
+# nothing it recognises. So fall through and let it decide. Exiting here made every
+# Codex hook a "hook exited with code 1" and left the engine's dispatch unreachable.
+
+PLATFORM="$(uname -s)-$(uname -m)"
+case "$PLATFORM" in
+  Darwin-arm64)        BIN="$DIR/hai-guardian-darwin-arm64" ;;
+  Darwin-x86_64)       BIN="$DIR/hai-guardian-darwin-x64" ;;
+  Linux-x86_64)        BIN="$DIR/hai-guardian-linux-x64" ;;
+  Linux-aarch64)       BIN="$DIR/hai-guardian-linux-arm64" ;;
+  MINGW*|MSYS*|CYGWIN*) BIN="$DIR/hai-guardian-win-x64.exe" ;;
+  *)                   BIN="" ;;
+esac
+
+# No binary for this platform (Intel macOS and Linux arm64 are not shipped) used to
+# exit 1, which a host reports as a failed hook on every tool call. An install that
+# cannot enforce is an inactive one: allow every hook, and say why once, at
+# SessionStart, in the shape the engine gives its own inactive banner.
+if [ ! -x "$BIN" ]; then
+  case " $* " in
+    *" session-start "*)
+      MSG="hai-guardian inactive: this install has no binary for $PLATFORM. Not enforcing."
+      if [ "$1" = cursor ]; then
+        printf '{"user_message":"%s"}\n' "$MSG"
+      else
+        printf '{"systemMessage":"%s"}\n' "$MSG"
+      fi ;;
+  esac
+  exit 0
+fi
+
+exec "$BIN" "$@"

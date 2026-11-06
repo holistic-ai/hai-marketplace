@@ -1,0 +1,70 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/plugin/bin/hai-guardian",
+            "args": [
+              "ensure-daemon"
+            ]
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/plugin/bin/hai-guardian",
+            "args": [
+              "HOLISTIC_URL=${user_config.holistic_url}",
+              "HOLISTIC_TOKEN=${user_config.holistic_token}",
+              "HOLISTIC_ASSET_ID=${user_config.holistic_asset_id}",
+              "session-start"
+            ]
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/plugin/bin/hai-guardian",
+            "args": [
+              "pre-tool-use"
+            ]
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/plugin/bin/hai-guardian",
+            "args": [
+              "post-tool-use"
+            ]
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/plugin/bin/hai-guardian",
+            "args": [
+              "user-prompt-submit"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

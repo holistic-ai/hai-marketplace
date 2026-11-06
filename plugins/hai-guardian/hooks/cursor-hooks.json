@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "./plugin/bin/hai-guardian ensure-daemon",
+        "timeout": 60
+      },
+      {
+        "command": "HOLISTIC_URL=\"${HOLISTIC_URL}\" HOLISTIC_TOKEN=\"${HOLISTIC_TOKEN}\" HOLISTIC_ASSET_ID=\"${HOLISTIC_ASSET_ID}\" ./plugin/bin/hai-guardian cursor session-start",
+        "timeout": 60
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "./plugin/bin/hai-guardian cursor user-prompt-submit",
+        "timeout": 30
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "./plugin/bin/hai-guardian cursor pre-tool-use",
+        "timeout": 30
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "./plugin/bin/hai-guardian cursor pre-tool-use",
+        "timeout": 30
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "command": "./plugin/bin/hai-guardian cursor pre-tool-use",
+        "timeout": 30
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "./plugin/bin/hai-guardian cursor post-tool-use",
+        "timeout": 30
+      }
+    ]
+  }
+}

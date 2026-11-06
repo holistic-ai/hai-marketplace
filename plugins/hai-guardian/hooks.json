@@ -1,0 +1,40 @@
+{
+  "hai-guardian": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "\"${ANTIGRAVITY_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/plugin/bin/hai-guardian\" ensure-daemon",
+        "timeout": 60
+      },
+      {
+        "type": "command",
+        "command": "env HOLISTIC_URL=\"${HOLISTIC_URL}\" HOLISTIC_TOKEN=\"${HOLISTIC_TOKEN}\" HOLISTIC_ASSET_ID=\"${HOLISTIC_ASSET_ID}\" \"${ANTIGRAVITY_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/plugin/bin/hai-guardian\" session-start",
+        "timeout": 60
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${ANTIGRAVITY_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/plugin/bin/hai-guardian\" pre-tool-use",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${ANTIGRAVITY_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-.}}/plugin/bin/hai-guardian\" post-tool-use",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

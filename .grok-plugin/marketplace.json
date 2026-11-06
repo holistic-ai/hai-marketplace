@@ -1,0 +1,21 @@
+{
+  "name": "hai-guardian",
+  "description": "Real-time agent governance for AI agents",
+  "owner": {
+    "name": "Holistic AI"
+  },
+  "plugins": [
+    {
+      "name": "hai-guardian",
+      "description": "Runtime governance enforcement with 13 vertical classifiers, agent state graph analysis, and real-time incident monitoring.",
+      "category": "security",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hai-guardian"
+      },
+      "homepage": "https://github.com/holistic-ai/hai-marketplace",
+      "keywords": ["hai-guardian", "holistic ai", "holistic ai guardian"],
+      "domains": ["holisticai.io"]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "hai-guardian",
+  "description": "Real-time agent governance with 13 vertical classifiers and incident monitoring",
+  "version": "0.4.26",
+  "author": {
+    "name": "Holistic AI"
+  },
+  "userConfig": {
+    "holistic_url": {
+      "type": "string",
+      "title": "Platform URL",
+      "description": "Platform API URL from Monitoring > Connect: api. in front of your console host, e.g. https://api.<env>.app.holisticai.io for the console at <env>.app.holisticai.io. Not the console URL.",
+      "required": true
+    },
+    "holistic_token": {
+      "type": "string",
+      "title": "API Key",
+      "description": "From platform Monitoring > Keys tab (sk_...)",
+      "required": true
+    },
+    "holistic_asset_id": {
+      "type": "string",
+      "title": "Asset ID",
+      "description": "Platform asset/artifact id to fetch the policy for",
+      "required": true
+    }
+  }
+}
