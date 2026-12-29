@@ -1,0 +1,8 @@
+{
+  "name": "hai-guardian",
+  "description": "Real-time agent governance with vertical classifiers and incident monitoring",
+  "version": "0.4.28",
+  "author": {
+    "name": "Holistic AI"
+  }
+}

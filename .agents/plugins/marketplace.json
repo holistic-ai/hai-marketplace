@@ -1,0 +1,20 @@
+{
+  "name": "hai-marketplace",
+  "interface": {
+    "displayName": "HAI Guardian"
+  },
+  "plugins": [
+    {
+      "name": "hai-guardian",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hai-guardian"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Security"
+    }
+  ]
+}
